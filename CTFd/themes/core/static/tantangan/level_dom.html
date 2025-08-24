@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tantangan DOM XSS</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 100px; }
+    </style>
+</head>
+<body>
+    <h1>Selamat Datang, <span id="nama">Tamu</span>!</h1>
+    <p>Coba ganti nama 'Tamu' dengan namamu melalui URL!</p>
+    <p>Contoh: .../level_dom.html#David</p>
+
+    <script>
+        // Di sini kita 'menyembunyikan' flag di dalam sebuah variabel JavaScript
+        const flagRahasia = 'SSN{DOM_XSS_LEBIH_KEREN}';
+
+        try {
+            // Mengambil teks dari URL setelah tanda '#' dan menerjemahkannya
+            let namaDariURL = decodeURIComponent(window.location.hash.substring(1));
+
+            if (namaDariURL) {
+                // Langsung menulisnya ke halaman (sengaja dibuat rentan)
+                document.getElementById('nama').innerHTML = namaDariURL;
+            }
+        } catch (e) {
+            // Abaikan error jika ada
+        }
+    </script>
+</body>
+</html>

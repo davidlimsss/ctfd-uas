@@ -1,0 +1,2 @@
+User-agent: *
+# Para robot dilarang masuk ke folder rahasia. Tapi kamu boleh tahu flag-nya: BSSN{ROBOT_TAU_RAHASIA}
